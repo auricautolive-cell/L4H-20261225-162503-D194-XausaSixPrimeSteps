@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first quotient at zero is one third and therefore fails this guard before primality.",
+      "clause": "integral",
+      "conclusion": "The divisor three condition excludes rounded noninteger quotients. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "The divisor three condition excludes rounded noninteger quotients.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first quotient from four is seven, a prime, while the first quotient from zero is nonintegral.",
+      "clause": "prime",
+      "conclusion": "The successful step uses natural primality on the exact quotient. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "The successful step uses natural primality on the exact quotient.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only quotients along successful steps are interpreted as prime sequence terms.",
+      "clause": "iterate",
+      "conclusion": "The iterated function starts at the original nonnegative input and uses the polynomial quotient. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "The iterated function starts at the original nonnegative input and uses the polynomial quotient.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count zero this universal bound is empty and the first test must fail.",
+      "clause": "successes",
+      "conclusion": "Every step index strictly smaller than the returned count must be successful. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "Every step index strictly smaller than the returned count must be successful.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count four at input four is followed by the composite quotient 9790327.",
+      "clause": "stop",
+      "conclusion": "The failed step is tested at the returned count, after every successful quotient. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "The failed step is tested at the returned count, after every successful quotient.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seventh quotient has the proper factor 31. Minimality is outside this proposition.",
+      "clause": "six",
+      "conclusion": "The designated second start has exactly six successful steps. Both the count of successful steps and the designated first failure are retained.",
+      "definitions": "The designated second start has exactly six successful steps.",
+      "dependencies": "The shared defining rule and its stopping predicate apply without assuming global termination.",
+      "hypotheses": "The initial value need only be natural. Divisibility and primality are required at each successful iterate.",
+      "nonvacuity": "The verified finite examples include starting values with both zero and positive run lengths.",
+      "quantifiers": "The natural-number domain and the specified witness, index bound or universal length are preserved.",
+      "scope_and_credit": "The original rule is Karttunen’s. The two witnesses and the universal conjecture are credited to Xausa in the fixed source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55b48d1a047b0ead24e67b43b0fafee81e7f09dfcb876f7fc1c305d2bdf15bb6",
+  "repository": "lean4human/L4H-20261225-162503-D194-XausaSixPrimeSteps",
+  "reviewer_operation": "site-review-my1EKgTHHpz38vKaNMdq7UUdgqMocUyYMmnlZP2XJig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The formal target keeps integral quotients and primality, the untested natural starting value, every claimed successful step and the first failure. Its final bound or quantifier is the one in the assigned source point. The exact replay verifies each assigned finite claim.",
+  "source_digest": "608fc464b784359c9fc453990a25741e4b7a2987a25fb8e7afc6c01f79cb630a",
+  "target_id": "proposition"
+}
