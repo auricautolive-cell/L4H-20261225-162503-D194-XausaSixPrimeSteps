@@ -1,0 +1,86 @@
+import Certified6Step006
+import XausaChunks
+
+open Hex.ECPP
+
+private def candidate : Nat := 7770466466831858163805194858537706983799908506327486606217639942382215596329
+private def curveA : Nat := 0
+private def curveB : Nat := 6909198232648066182069264275618114809431891417344150756009585324354385830395
+private def baseX : Nat := 3564362481236025790680437178675387745881485963856823886817289949596661201253
+private def baseY : Nat := 3711098630692939193871952098385095564840425128270820244249709285516175562872
+private def basePoint : Point := .affine baseX baseY
+private def checkpoint0 : Point := .infinity
+
+private def checkpoint1 : Point :=
+  .affine 3879260370937484654906979691076669789994334762180829202717197771912449556104 6157592992000050200808643049349829021243749060807515385740150615331741636969
+
+private theorem step1 :
+  runChunk candidate curveA curveB basePoint checkpoint0 (32, 5902) = some checkpoint1 :=
+  by decide +kernel
+
+private def checkpoint2 : Point :=
+  .affine 4423971584115186581523781799031989276621760980930146163968803956849094257913 1412610581176973259449118301230809422490018645576869074772201379771847501549
+
+private theorem step2 :
+  runChunk candidate curveA curveB basePoint checkpoint1 (32, 1420994998) = some checkpoint2 :=
+  by decide +kernel
+
+private def checkpoint3 : Point :=
+  .affine 7126890543853171552460301283975132938881092406033976208835937954135239390240 5464877368919009703968557648818798570001075498779818495618778467464319940227
+
+private theorem step3 :
+  runChunk candidate curveA curveB basePoint checkpoint2 (32, 3185823706) = some checkpoint3 :=
+  by decide +kernel
+
+private def checkpoint4 : Point :=
+  .affine 3999761472590621045909668751992995891711113860062967558416494491082450168267 6455867926725089000555110881265099726435941043305314556349153159041478995734
+
+private theorem step4 :
+  runChunk candidate curveA curveB basePoint checkpoint3 (32, 1334642410) = some checkpoint4 :=
+  by decide +kernel
+
+private def checkpoint5 : Point :=
+  .affine 3912798084720622218375438321998283393362206741291816881071785185148656090093 5652510768834819229594469049115893378399816300401611112605664163689320120726
+
+private theorem step5 :
+  runChunk candidate curveA curveB basePoint checkpoint4 (32, 2671234450) = some checkpoint5 :=
+  by decide +kernel
+
+private def checkpoint6 : Point :=
+  .affine 5594598206374698317239843892079906096965099369665386559226130671632359709567 6559155967506302148391877950998465524816751122416253993356546048053991762661
+
+private theorem step6 :
+  runChunk candidate curveA curveB basePoint checkpoint5 (32, 1229148018) = some checkpoint6 :=
+  by decide +kernel
+
+private def checkpoint7 : Point :=
+  .affine 4480873295206097165049356033466307456406098798262359297742980671985741785056 5929271923530360523661259282779387462315132577362722607952928680751074398055
+
+private theorem step7 :
+  runChunk candidate curveA curveB basePoint checkpoint6 (32, 2215609932) = some checkpoint7 :=
+  by decide +kernel
+
+private def checkpoint8 : Point :=
+  .infinity
+
+private theorem step8 :
+  runChunk candidate curveA curveB basePoint checkpoint7 (32, 3899303393) = some checkpoint8 :=
+  by decide +kernel
+
+private def trail : List TrailChunk :=
+  [(32, 5902, checkpoint1),
+    (32, 1420994998, checkpoint2),
+    (32, 3185823706, checkpoint3),
+    (32, 1334642410, checkpoint4),
+    (32, 2671234450, checkpoint5),
+    (32, 1229148018, checkpoint6),
+    (32, 2215609932, checkpoint7),
+    (32, 3899303393, checkpoint8)]
+
+private theorem validTrail : TrailValid candidate curveA curveB basePoint checkpoint0 trail :=
+  ⟨step1, step2, step3, step4, step5, step6, step7, step8, rfl⟩
+
+theorem XausaPrime.p7770466466831858163805194858537706983799908506327486606217639942382215596329 : Nat.Prime 7770466466831858163805194858537706983799908506327486606217639942382215596329 :=
+  prime_of_verified_trail (a := curveA) (b := curveB) (x := baseX) (y := baseY)
+    (u := 555983546004914770896729076237897617694472106921749642211497333646270625129) (trail := trail)
+    XausaPrime.p159126524959695653747648977280015297015563060024919993490213686722864609 (by decide +kernel) (by decide +kernel) validTrail
